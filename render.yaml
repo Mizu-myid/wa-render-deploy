@@ -1,0 +1,15 @@
+# render.yaml
+services:
+  - type: web
+    name: wa-stress-tester
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node attack_controller.js
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: NODE_ENV
+        value: production
+    healthCheckPath: /
+    autoDeploy: true
